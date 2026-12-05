@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BKR Motos | Taller de la comunidad motera en Macul</title>
+<meta name="description" content="BKR Motos: taller mecánico de motos en Macul. Mantención, mecánica, traslados y rescate 24/7.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=IBM+Plex+Sans+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#17332A; --verde-2:#1F4337; --laton:#C9A45C; --hueso:#EEE6D6; --negro:#121212; --vino:#8A2323; --gris:#A9A291; --ws:#1FA855;
+  --display:'Alfa Slab One',Georgia,serif; --texto:'IBM Plex Sans Condensed',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+html,body{overflow-x:clip}
+body{background:var(--verde);color:var(--hueso);font:400 18px/1.6 var(--texto);-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.02}
+.ancho{max-width:1180px;margin:0 auto;padding:0 24px}
+:focus-visible{outline:3px solid var(--laton);outline-offset:3px}
+
+.demo{background:var(--laton);color:var(--negro);text-align:center;font-weight:600;font-size:.86rem;padding:8px 14px}
+
+.nav{position:sticky;top:0;z-index:30;background:rgba(23,51,42,.92);backdrop-filter:blur(8px);border-bottom:1px solid rgba(201,164,92,.3)}
+.nav .ancho{display:flex;justify-content:space-between;align-items:center;height:72px}
+.logo{font-family:var(--display);font-size:1.6rem;text-decoration:none;color:var(--hueso);letter-spacing:.02em}
+.logo span{color:var(--laton)}
+.menu{display:flex;gap:28px;align-items:center}
+.menu a{text-decoration:none;font-weight:600;color:var(--gris)}
+.menu a:hover{color:var(--hueso)}
+.boton{display:inline-flex;align-items:center;gap:10px;font:700 1.02rem var(--texto);text-decoration:none;border:2px solid var(--laton);padding:13px 24px;background:var(--laton);color:var(--negro);border-radius:999px;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.boton:hover{background:transparent;color:var(--laton);transform:translateY(-2px)}
+.boton.linea{background:transparent;color:var(--hueso);border-color:var(--hueso)}
+.boton.linea:hover{background:var(--hueso);color:var(--verde)}
+.boton.ws{background:var(--ws);border-color:var(--ws);color:#fff}
+.boton.ws:hover{background:transparent;color:var(--ws)}
+.menu .boton{padding:9px 18px;color:var(--negro)}
+.menu .boton:hover{color:var(--laton)}
+
+/* Hero */
+.hero{padding:70px 0 100px;position:relative}
+.hero .ancho{display:grid;grid-template-columns:1.05fr .95fr;gap:50px;align-items:center}
+.hero .sobre{color:var(--laton);font-weight:700;font-size:1.05rem;margin-bottom:16px}
+.hero h1{font-size:clamp(2.8rem,5.4vw,5rem);color:var(--hueso)}
+.hero h1 em{font-style:normal;color:var(--laton)}
+.hero p{font-size:1.2rem;color:var(--gris);max-width:30em;margin:24px 0 32px}
+.acciones{display:flex;gap:14px;flex-wrap:wrap}
+.entra{opacity:0;transform:translateY(26px);animation:entra .9s cubic-bezier(.2,.8,.2,1) forwards}
+.e2{animation-delay:.12s}.e3{animation-delay:.24s}.e4{animation-delay:.36s}.e5{animation-delay:.5s}
+@keyframes entra{to{opacity:1;transform:none}}
+.arco{position:relative;justify-self:center;width:min(440px,100%)}
+.arco .marco{aspect-ratio:3/4;border-radius:240px 240px 18px 18px;overflow:hidden;border:3px solid var(--laton);outline:10px solid var(--verde);box-shadow:0 0 0 13px var(--laton)}
+.arco img{width:100%;height:100%;object-fit:cover;filter:sepia(.25) contrast(1.05)}
+.parche{position:absolute;left:-60px;bottom:30px;width:170px;height:170px}
+.parche svg{width:100%;height:100%;animation:gira 22s linear infinite}
+.parche .centro{position:absolute;inset:34px;border-radius:50%;background:var(--vino);border:3px dashed var(--laton);display:grid;place-items:center;font-family:var(--display);font-size:1.6rem;color:var(--hueso);text-align:center;line-height:1}
+.parche .centro small{display:block;font-family:var(--texto);font-weight:700;font-size:.7rem;color:var(--laton);margin-top:4px}
+@keyframes gira{to{transform:rotate(360deg)}}
+
+/* Línea de datos reales */
+.datos{border-block:1px solid rgba(201,164,92,.35)}
+.datos .ancho{display:grid;grid-template-columns:repeat(4,1fr)}
+.datos div{padding:26px 10px;text-align:center;border-left:1px solid rgba(201,164,92,.25)}
+.datos div:first-child{border-left:0}
+.datos b{display:block;font-family:var(--display);font-size:2.2rem;color:var(--laton);line-height:1}
+.datos span{color:var(--gris);font-weight:600}
+
+section{padding:110px 0}
+.enc{text-align:center;max-width:720px;margin:0 auto 56px}
+.enc h2{font-size:clamp(2.4rem,5vw,4rem);margin-bottom:14px}
+.enc p{color:var(--gris);font-size:1.1rem}
+.adorno{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--laton);margin-bottom:14px}
+.adorno::before,.adorno::after{content:'';width:60px;height:1px;background:var(--laton)}
+
+/* Servicios: parches que se dan vuelta */
+.parches{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.giro{display:block;position:relative;width:100%;perspective:1000px;aspect-ratio:1;cursor:pointer;background:none;border:0;padding:0;color:inherit;font:inherit;text-align:center}
+.giro .cara{position:absolute;inset:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:30px;backface-visibility:hidden;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+.giro .in{position:absolute;inset:0;display:block;transform-style:preserve-3d}
+.giro .frente{background:var(--verde-2);border:3px solid var(--laton);box-shadow:inset 0 0 0 8px var(--verde-2),inset 0 0 0 10px rgba(201,164,92,.6)}
+.giro .frente .ic{font-size:2.8rem;margin-bottom:8px}
+.giro .frente h3{font-size:1.45rem;color:var(--hueso)}
+.giro .frente small{color:var(--laton);font-weight:700;margin-top:6px}
+.giro .reverso{background:var(--laton);color:var(--negro);transform:rotateY(180deg);font-weight:600;font-size:1rem;line-height:1.45}
+.giro .reverso b{font-family:var(--display);font-weight:400;font-size:1.2rem;display:block;margin-bottom:6px}
+.giro:hover .frente,.giro.volteado .frente{transform:rotateY(-180deg)}
+.giro:hover .reverso,.giro.volteado .reverso{transform:rotateY(0)}
+.giro.rojo .frente{background:var(--vino);box-shadow:inset 0 0 0 8px var(--vino),inset 0 0 0 10px rgba(201,164,92,.6)}
+
+/* Checklist antes de rodar */
+.check{background:var(--hueso);color:var(--negro)}
+.check .enc p{color:#5b5547}
+.check-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center}
+.medidor{position:relative;width:100%;max-width:360px;margin:0 auto}
+.medidor svg{width:100%;height:auto}
+.medidor .num{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.medidor .num b{font-family:var(--display);font-size:4rem;line-height:1;color:var(--verde)}
+.medidor .num small{display:block;font-weight:700;color:#5b5547}
+.veredicto{text-align:center;margin-top:16px;font-family:var(--display);font-size:1.5rem;color:var(--vino);min-height:2.2em;transition:color .3s}
+.veredicto.listo{color:var(--verde)}
+.items{list-style:none;display:grid;gap:12px}
+.items label{display:flex;gap:16px;align-items:flex-start;padding:16px 18px;background:#fff;border:2px solid #d8cfbb;border-radius:14px;cursor:pointer;transition:border-color .2s,transform .2s}
+.items label:hover{transform:translateX(4px)}
+.items input{appearance:none;flex:none;width:28px;height:28px;border:2px solid var(--verde);border-radius:8px;display:grid;place-items:center;margin-top:2px;cursor:pointer;transition:background .2s}
+.items input::after{content:'';width:12px;height:7px;border-left:3px solid var(--hueso);border-bottom:3px solid var(--hueso);transform:rotate(-45deg) scale(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1);margin-top:-3px}
+.items input:checked{background:var(--verde)}
+.items input:checked::after{transform:rotate(-45deg) scale(1)}
+.items label:has(input:checked){border-color:var(--verde)}
+.items b{display:block}
+.items small{color:#5b5547}
+.check .acciones{margin-top:24px}
+.check .boton.linea{color:var(--verde);border-color:var(--verde)}
+.check .boton.linea:hover{background:var(--verde);color:var(--hueso)}
+
+/* Galería horizontal fijada */
+.horizontal{height:300vh;position:relative;padding:0}
+.horizontal .fijo{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.horizontal .enc{margin-bottom:34px}
+.tira{display:flex;gap:28px;padding-left:max(24px,calc((100vw - 1180px)/2 + 24px));will-change:transform}
+.tira figure{flex:none;width:min(380px,74vw);position:relative}
+.tira .img{aspect-ratio:4/5;border-radius:18px;overflow:hidden;border:2px solid rgba(201,164,92,.5)}
+.tira img{width:100%;height:100%;object-fit:cover;filter:sepia(.2)}
+.tira figcaption{margin-top:12px;font-family:var(--display);font-size:1.3rem}
+.tira figcaption small{display:block;font-family:var(--texto);color:var(--gris);font-size:.95rem}
+.tira .final{width:min(380px,74vw);display:flex;flex-direction:column;justify-content:center;gap:18px;padding:30px;border:2px dashed var(--laton);border-radius:18px}
+.tira .final h3{font-size:2rem}
+
+/* Contacto */
+.contacto .ancho{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.contacto h2{font-size:clamp(2.6rem,5.5vw,4.6rem)}
+.contacto p{color:var(--gris);margin:18px 0 28px;font-size:1.1rem}
+.ficha{border:2px solid var(--laton);border-radius:22px;padding:34px;position:relative;background:var(--verde-2)}
+.ficha::before{content:'BKR';position:absolute;top:-20px;left:28px;background:var(--verde);padding:0 12px;font-family:var(--display);color:var(--laton);font-size:1.4rem}
+.ficha dl{display:grid;grid-template-columns:auto 1fr;gap:14px 24px}
+.ficha dt{color:var(--gris)}
+.ficha dd{font-weight:700;text-align:right}
+footer{border-top:1px solid rgba(201,164,92,.3);padding:30px 0 110px;color:var(--gris);font-size:.92rem}
+footer .ancho{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+.flotante{position:fixed;right:22px;bottom:22px;z-index:40;width:64px;height:64px;border-radius:50%;background:var(--ws);display:grid;place-items:center;box-shadow:0 12px 26px rgba(0,0,0,.35)}
+.flotante::before{content:'';position:absolute;inset:0;border-radius:50%;background:var(--ws);z-index:-1;animation:onda 2.4s infinite}
+@keyframes onda{to{transform:scale(1.8);opacity:0}}
+.flotante svg{width:32px;height:32px;fill:#fff}
+.interruptor{position:fixed;left:22px;bottom:22px;z-index:40;display:flex;align-items:center;gap:10px;background:var(--verde-2);border:1px solid var(--laton);color:var(--hueso);padding:7px 14px 7px 7px;font:600 .88rem var(--texto);cursor:pointer;border-radius:999px}
+.interruptor .riel{width:40px;height:24px;border-radius:999px;background:var(--laton);position:relative}
+.interruptor .riel::after{content:'';position:absolute;top:3px;left:19px;width:18px;height:18px;border-radius:50%;background:var(--verde);transition:left .25s}
+.interruptor[aria-pressed=false] .riel{background:#556}
+.interruptor[aria-pressed=false] .riel::after{left:3px;background:#ccc}
+
+.revela{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.revela.visible{opacity:1;transform:none}
+.sin-mov *,.sin-mov *::before,.sin-mov *::after{animation:none!important;transition:none!important}
+.sin-mov .revela,.sin-mov .entra{opacity:1!important;transform:none!important}
+
+@media (max-width:960px){
+  .hero .ancho,.check-grid,.contacto .ancho{grid-template-columns:1fr}
+  .parches{grid-template-columns:1fr 1fr}
+  .datos .ancho{grid-template-columns:1fr 1fr}
+  .datos div:nth-child(3){border-left:0}
+  .menu a:not(.boton){display:none}
+  .parche{left:-10px;width:130px;height:130px}
+  .parche .centro{inset:26px;font-size:1.2rem}
+  section{padding:80px 0}
+}
+@media (max-width:560px){
+  .parches{gap:14px}
+  .giro .cara{padding:16px}
+  .giro .frente h3{font-size:1.05rem}
+  .giro .frente .ic{font-size:2rem}
+  .giro .reverso{font-size:.82rem}
+  .interruptor .txt{display:none}.interruptor{padding:7px}
+}
+</style>
+</head>
+<body>
+<div class="demo">Propuesta 3 de 3 para BKR Motos, diseñada por Benjamín Gómez. Fotos y textos de referencia.</div>
+
+<header class="nav">
+  <div class="ancho">
+    <a href="#" class="logo">BKR <span>Motos</span></a>
+    <nav class="menu" aria-label="Principal">
+      <a href="#servicios">Servicios</a>
+      <a href="#antes">Antes de rodar</a>
+      <a href="#taller">El taller</a>
+      <a class="boton" href="https://wa.me/56959270567?text=Hola%20BKR%2C%20quiero%20cotizar" target="_blank" rel="noopener">Cotizar</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="ancho">
+    <div>
+      <div class="sobre entra">Taller mecánico · Macul, Santiago</div>
+      <h1 class="entra e2">Hecho por moteros, <em>para moteros.</em></h1>
+      <p class="entra e3">Un taller al servicio de la comunidad motociclista, con buen trabajo y precios al alcance de todos. Mantención, mecánica, traslados y rescate cuando más lo necesitas.</p>
+      <div class="acciones entra e4">
+        <a class="boton" href="https://wa.me/56959270567?text=Hola%20BKR%2C%20quiero%20agendar%20una%20hora" target="_blank" rel="noopener">Agendar una hora</a>
+        <a class="boton linea" href="#antes">Revisa tu moto</a>
+      </div>
+    </div>
+    <div class="arco entra e5">
+      <div class="marco"><img src="https://images.unsplash.com/photo-1568708167243-438efa1d7697?w=900&q=80" alt="Moto cruiser estacionada sobre concreto"></div>
+      <div class="parche" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><defs><path id="circulo" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0"/></defs><circle cx="100" cy="100" r="98" fill="#121212"/><text font-family="IBM Plex Sans Condensed" font-weight="700" font-size="17" letter-spacing="3.2" fill="#C9A45C"><textPath href="#circulo">BKR MOTOS • TALLER • MACUL • RESCATE 24/7 •</textPath></text></svg>
+        <div class="centro">BKR<small>DESDE MACUL</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="datos">
+  <div class="ancho">
+    <div class="revela"><b data-n="5600">5.600+</b><span>seguidores en Instagram</span></div>
+    <div class="revela" style="--d:.1s"><b>24/7</b><span>rescate y asistencia</span></div>
+    <div class="revela" style="--d:.2s"><b>RM</b><span>traslados en toda la región</span></div>
+    <div class="revela" style="--d:.3s"><b>Multi</b><span>marca y cilindrada</span></div>
+  </div>
+</div>
+
+<section id="servicios">
+  <div class="ancho">
+    <div class="enc revela"><div class="adorno">✦</div><h2>Lo que hacemos</h2><p>Pasa el mouse o toca cada parche para ver el detalle.</p></div>
+    <div class="parches">
+      <button type="button" class="giro revela"><span class="in"><span class="cara frente"><span class="ic">🔧</span><h3>Mantención</h3><small>General</small></span><span class="cara reverso"><b>Mantención</b>Aceite, filtros, cadena, frenos y ajuste según los km de tu moto.</span></span></button>
+      <button type="button" class="giro revela" style="--d:.1s"><span class="in"><span class="cara frente"><span class="ic">⚙️</span><h3>Mecánica</h3><small>Motor y más</small></span><span class="cara reverso"><b>Mecánica</b>Diagnóstico y reparación de motor, transmisión, suspensión y electricidad.</span></span></button>
+      <button type="button" class="giro revela" style="--d:.2s"><span class="in"><span class="cara frente"><span class="ic">🚚</span><h3>Traslados</h3><small>Toda la RM</small></span><span class="cara reverso"><b>Traslados</b>Llevamos tu moto al taller, a tu casa o donde la necesites, bien amarrada.</span></span></button>
+      <button type="button" class="giro rojo revela" style="--d:.3s"><span class="in"><span class="cara frente"><span class="ic">🚨</span><h3>Rescate</h3><small>24/7</small></span><span class="cara reverso"><b>Rescate</b>¿Quedaste en panne? Mándanos tu ubicación y vamos por ti, a cualquier hora.</span></span></button>
+    </div>
+  </div>
+</section>
+
+<section class="check" id="antes">
+  <div class="ancho">
+    <div class="enc revela"><div class="adorno">✦</div><h2>Antes de salir a rodar</h2><p>Revisa tu moto en un minuto. Marca lo que está bien y te decimos si estás listo o si conviene pasar por el taller.</p></div>
+    <div class="check-grid">
+      <div class="revela">
+        <div class="medidor">
+          <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="84" fill="none" stroke="#d8cfbb" stroke-width="16"/><circle id="arcoCheck" cx="100" cy="100" r="84" fill="none" stroke="#17332A" stroke-width="16" stroke-linecap="round" transform="rotate(-90 100 100)" stroke-dasharray="527.8" stroke-dashoffset="527.8" style="transition:stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1),stroke .3s"/></svg>
+          <div class="num"><div><b id="cuenta">0/6</b><small>puntos revisados</small></div></div>
+        </div>
+        <div class="veredicto" id="veredicto" aria-live="polite">Empieza a marcar 👉</div>
+      </div>
+      <div class="revela" style="--d:.15s">
+        <ul class="items" id="items">
+          <li><label><input type="checkbox" value="Neumáticos"><span><b>Neumáticos</b><small>Presión correcta y sin cortes ni desgaste parejo.</small></span></label></li>
+          <li><label><input type="checkbox" value="Frenos"><span><b>Frenos</b><small>Las manillas responden firmes, sin ruidos raros.</small></span></label></li>
+          <li><label><input type="checkbox" value="Luces"><span><b>Luces</b><small>Foco, intermitentes y luz de freno funcionando.</small></span></label></li>
+          <li><label><input type="checkbox" value="Aceite"><span><b>Aceite</b><small>Nivel entre mínimo y máximo, sin fugas.</small></span></label></li>
+          <li><label><input type="checkbox" value="Cadena"><span><b>Cadena</b><small>Tensa, limpia y lubricada.</small></span></label></li>
+          <li><label><input type="checkbox" value="Batería"><span><b>Batería</b><small>Parte sin problemas a la primera.</small></span></label></li>
+        </ul>
+        <div class="acciones"><a class="boton linea" id="agendar" href="#" target="_blank" rel="noopener">Agendar revisión de lo que falta</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="horizontal" id="taller">
+  <div class="fijo">
+    <div class="ancho"><div class="enc" style="text-align:left;margin-left:0"><h2>Un día en el taller</h2><p>Sigue bajando y la galería avanza sola.</p></div></div>
+    <div class="tira" id="tira">
+      <figure><div class="img"><img loading="lazy" src="https://images.unsplash.com/photo-1636761358757-0a616eb9e17e?w=700&q=70" alt="Mecánico trabajando en una moto"></div><figcaption>Recepción<small>Revisamos tu moto contigo.</small></figcaption></figure>
+      <figure><div class="img"><img loading="lazy" src="https://images.unsplash.com/photo-1650569663338-f6921d483868?w=700&q=70" alt="Diagnóstico de una moto"></div><figcaption>Diagnóstico<small>Te explicamos qué necesita.</small></figcaption></figure>
+      <figure><div class="img"><img loading="lazy" src="https://images.unsplash.com/photo-1636761358954-cebc0e5dfebb?w=700&q=70" alt="Mecánico con llave inglesa"></div><figcaption>Manos a la obra<small>Solo partimos con tu OK.</small></figcaption></figure>
+      <figure><div class="img"><img loading="lazy" src="https://images.unsplash.com/photo-1674006597225-26515c7f9ffc?w=700&q=70" alt="Cambio de neumático"></div><figcaption>Detalles<small>Neumáticos, frenos, cadena.</small></figcaption></figure>
+      <figure><div class="img"><img loading="lazy" src="https://images.unsplash.com/photo-1578552135865-25123ccd1fd4?w=700&q=70" alt="Café racer al lado de la carretera"></div><figcaption>De vuelta a la ruta<small>Lista para rodar.</small></figcaption></figure>
+      <div class="final"><h3>¿Tu moto es la próxima?</h3><a class="boton" href="https://wa.me/56959270567?text=Hola%20BKR%2C%20quiero%20agendar%20una%20hora" target="_blank" rel="noopener">Agendar por WhatsApp</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="contacto">
+  <div class="ancho">
+    <div class="revela">
+      <h2>Te esperamos en Macul.</h2>
+      <p>Escríbenos para agendar, cotizar o pedir un rescate. Y síguenos en Instagram para ver los trabajos de cada semana.</p>
+      <div class="acciones">
+        <a class="boton ws" href="https://wa.me/56959270567?text=Hola%20BKR%2C%20quiero%20cotizar" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+        <a class="boton linea" href="https://www.instagram.com/bkrmotoscl/" target="_blank" rel="noopener">@bkrmotoscl</a>
+      </div>
+    </div>
+    <div class="ficha revela" style="--d:.15s">
+      <dl>
+        <dt>Dónde</dt><dd>Macul, Región Metropolitana</dd>
+        <dt>WhatsApp</dt><dd>+56 9 5927 0567</dd>
+        <dt>Rescate</dt><dd>24 horas, 7 días</dd>
+        <dt>Instagram</dt><dd>@bkrmotoscl</dd>
+        <dt>Facebook</dt><dd>Bkr Motos Taller Mecánico</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="ancho"><span>© 2026 BKR Motos · Taller mecánico en Macul</span><span>Propuesta de diseño por Benjamín Gómez · Fotos: Unsplash</span></div></footer>
+
+<button type="button" class="interruptor" id="interruptor" aria-pressed="true"><span class="riel" aria-hidden="true"></span><span class="txt">Animaciones</span></button>
+<a class="flotante" href="https://wa.me/56959270567?text=Hola%20BKR%2C%20quiero%20cotizar" target="_blank" rel="noopener" aria-label="WhatsApp de BKR Motos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.2-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zM20.3 3.7C18.1 1.5 15.1.2 12 .2 5.5.2.2 5.5.2 12c0 2.1.5 4.1 1.6 5.9L.1 24l6.2-1.6c1.7.9 3.7 1.4 5.7 1.4 6.5 0 11.8-5.3 11.8-11.8 0-3.2-1.2-6.1-3.5-8.3z"/></svg></a>
+
+<script>
+const raiz = document.documentElement;
+let quieto = localStorage.getItem('bkr-anim') === 'off';
+const inter = document.getElementById('interruptor');
+function aplicar(){ raiz.classList.toggle('sin-mov', quieto); inter.setAttribute('aria-pressed', String(!quieto)); }
+aplicar();
+inter.addEventListener('click', () => { quieto = !quieto; localStorage.setItem('bkr-anim', quieto ? 'off' : 'on'); aplicar(); revisar(); });
+
+/* Parches: en pantallas táctiles se dan vuelta al tocar */
+document.querySelectorAll('.giro').forEach(g => g.addEventListener('click', () => g.classList.toggle('volteado')));
+
+/* Checklist antes de rodar */
+const items = [...document.querySelectorAll('#items input')], arco = document.getElementById('arcoCheck');
+const cuenta = document.getElementById('cuenta'), ver = document.getElementById('veredicto'), agendar = document.getElementById('agendar');
+const C = 527.8;
+function revisarCheck(){
+  const ok = items.filter(i => i.checked).length, faltan = items.filter(i => !i.checked).map(i => i.value);
+  arco.style.strokeDashoffset = C * (1 - ok / items.length);
+  arco.style.stroke = ok === items.length ? '#1F7A52' : (ok >= 3 ? '#17332A' : '#8A2323');
+  cuenta.textContent = `${ok}/${items.length}`;
+  if (ok === 0){ ver.textContent = 'Empieza a marcar 👉'; ver.classList.remove('listo'); }
+  else if (ok === items.length){ ver.textContent = '¡Listo para rodar! 🏍️'; ver.classList.add('listo'); }
+  else { ver.textContent = `Ojo con: ${faltan.join(', ').toLowerCase()}`; ver.classList.remove('listo'); }
+  agendar.textContent = ok === items.length ? 'Agendar mantención preventiva' : 'Agendar revisión de lo que falta';
+  const msg = ok === items.length ? 'Hola BKR 🏍️ Quiero agendar una mantención preventiva.' : `Hola BKR 🏍️ Revisé mi moto y quiero que me vean: ${faltan.join(', ').toLowerCase()}.`;
+  agendar.href = 'https://wa.me/56959270567?text=' + encodeURIComponent(msg + '\nMi moto es: ');
+}
+items.forEach(i => i.addEventListener('change', revisarCheck)); revisarCheck();
+
+/* Galería horizontal ligada al scroll */
+const hor = document.querySelector('.horizontal'), tira = document.getElementById('tira');
+function moverTira(){
+  const r = hor.getBoundingClientRect();
+  const recorrido = hor.offsetHeight - innerHeight;
+  const p = Math.min(Math.max(-r.top / recorrido, 0), 1);
+  const ultimo = tira.lastElementChild;
+  const max = ultimo.offsetLeft + ultimo.offsetWidth + 40 - innerWidth;
+  tira.style.transform = `translateX(${-p * Math.max(max, 0)}px)`;
+}
+
+/* Aparición */
+function revisar(){
+  const lim = innerHeight * .9;
+  document.querySelectorAll('.revela:not(.visible)').forEach(el => { if (el.getBoundingClientRect().top < lim) el.classList.add('visible'); });
+}
+let pend = false;
+addEventListener('scroll', () => { if (!pend){ pend = true; requestAnimationFrame(() => { pend = false; revisar(); moverTira(); }); } }, {passive:true});
+addEventListener('resize', moverTira);
+addEventListener('load', () => { revisar(); moverTira(); }); revisar(); moverTira();
+</script>
+</body>
+</html>
